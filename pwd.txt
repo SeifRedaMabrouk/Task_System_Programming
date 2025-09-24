@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+int pwd_main() {
+    char *buffer = NULL;
+    char size = 100;
+    while(1){
+        buffer = (char*)malloc(size);
+        if (buffer == NULL){
+            printf("Error Sir\n");
+            return -1;
+        }
+        
+        if (getcwd(buffer, size) != NULL){
+            printf("%s",buffer);
+            free(buffer);
+            return 0;
+        }
+        free(buffer);
+        size*=2;
+    }
+}
